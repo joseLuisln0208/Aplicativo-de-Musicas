@@ -1,4 +1,5 @@
-BAND:Jose Luis Lima do Nascimento
-BAND:Jose Lima Nascimento de Lima
-BAND:tes teste
-BAND:Limda Jose Nascimento
+BAND:Avenged Sevenfold
+ALBUM:City of Evil
+MUSIC:M.I.A
+ALBUM:Hail to the king
+BAND:System of a down

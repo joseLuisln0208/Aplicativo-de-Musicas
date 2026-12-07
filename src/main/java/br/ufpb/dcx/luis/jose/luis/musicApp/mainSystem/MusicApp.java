@@ -27,10 +27,10 @@ public class MusicApp
             + "Digite aqui o nome da Banda\n\n"
             + "Escolha uma opção:";
     static String strSearchMenuAlbum ="=== APP DE MÚSICAS ===\n\n"
-            + "Digite aqui o nome do ALbum da Banda"
+            + "Digite aqui o nome do ÁLbum\n\n"
             + "Escolha uma opção:";
     static String strSearchMenuMusic ="=== APP DE MÚSICAS ===\n\n"
-            + "Digite aqui o nome do ALbum da Álbum"
+            + "Digite aqui o nome da Música"
             + "Escolha uma opção:";
 
     static String strNotSavedMenu = "=== APP DE MÚSICAS ===\n\n"
@@ -120,48 +120,69 @@ public class MusicApp
                 break;
 
             case 2:
-                String[] arrayCodedListBandInAlbum = codingTheList(listOfTheBands);
-                int[] arrayOfFoundsBandsInSearchOfAlbum = searchIdsWithString(JOptionPane.showInputDialog(null, strSearchMenuBanda, "Menu De Pesquisa", JOptionPane.QUESTION_MESSAGE),arrayCodedListBandInAlbum);
-                if(arrayOfFoundsBandsInSearchOfAlbum.length > 0)
+                String[] arrayCodedListBandForAlbum = codingTheList(listOfTheBands);
+                int[] arrayOfFoundsInSearchBandForAlbum = searchIdsWithString(JOptionPane.showInputDialog(null, strSearchMenuBanda, "Menu De Pesquisa", JOptionPane.QUESTION_MESSAGE), arrayCodedListBandForAlbum);
+                int IdOfBandForAlbum = -1;
+                if(arrayOfFoundsInSearchBandForAlbum.length == 1)
                 {
-                    String strToShowInScreen = "BANDAS ENCONTRADAS, ESCOLHA QUAL É A CERTA:\n\n";
-                    List<Band> listOfBandsToChoose = new ArrayList<>();
-                    for(int Id : arrayOfFoundsBandsInSearchOfAlbum)
+                    IdOfBandForAlbum = arrayOfFoundsInSearchBandForAlbum[0];
+
+                    String[] arrayCodedListAlbum = codingTheList(listOfTheBands.get(IdOfBandForAlbum).getListAlbunsOfTheBand());
+                    int[] arrayOfFoundsInSearchAlbum = searchIdsWithString(JOptionPane.showInputDialog(null, strSearchMenuAlbum, "Menu De Pesquisa", JOptionPane.QUESTION_MESSAGE), arrayCodedListAlbum);
+
+                    if(arrayOfFoundsInSearchAlbum.length > 0)
                     {
-                        listOfBandsToChoose.add(listOfTheBands.get(Id));
-                        strToShowInScreen += (listOfTheBands.get(Id).getStrNameOfTheBand()) + "\n";
+                        String strToShowInScreen = "ÁLBUNS ENCONTRADAS:\n\n";
+                        for(int Id : arrayOfFoundsInSearchAlbum)
+                        {
+                            strToShowInScreen += (listOfTheBands.get(IdOfBandForAlbum).getListAlbunsOfTheBand().get(Id).getStrNameOfTheAlbum()) + "\n";
+                        }
+                        strToShowInScreen += "\n";
+
+                        JOptionPane.showMessageDialog(null, strToShowInScreen);
                     }
-                    strToShowInScreen += "\n\n";
-
-                    JOptionPane.showMessageDialog(null, strToShowInScreen);
-                }
-                else
-                {
-                    String strToShowInScreen = "NENHUMA BANDA ENCONTRADA!!!\n";
-
-                    JOptionPane.showMessageDialog(null, strToShowInScreen);
-                }
-
-                String[] arrayCodedListAlbum = codingTheList(listOfTheBands.get(IdBandFound));
-                int[] arrayOfFoundsInSearchAlbum = searchIdsWithString(JOptionPane.showInputDialog(null, strSearchMenuAlbum + listOfTheBands.get(IdBandFound) + "\n", "Menu De Pesquisa", JOptionPane.QUESTION_MESSAGE), arrayCodedListAlbum);
-
-                if(arrayOfFoundsInSearchAlbum.length > 0)
-                {
-                    String strToShowInScreen = "ÁLBUNS ENCONTRADOS:\n\n";
-                    for(int Id : arrayOfFoundsInSearchAlbum)
+                    else
                     {
-                        strToShowInScreen += (listOfTheBands.get(Id).getStrNameOfTheBand()) + "\n";
+                        String strToShowInScreen = "NENHUMA BANDA ENCONTRADA!!!\n";
+
+                        JOptionPane.showMessageDialog(null, strToShowInScreen);
                     }
-                    strToShowInScreen += "\n\n";
-
-                    JOptionPane.showMessageDialog(null, strToShowInScreen);
                 }
-                else
+                else if(arrayCodedListBandForAlbum.length > 0)
                 {
-                    String strToShowInScreen = "NENHUM ÁLBUM ENCONTRADO!!!\n";
+                    String strToShowInScreenForBanda = "Qual dessas bandas é a que você quer?\n\n";
+                    for(int Id = 0; Id < arrayOfFoundsInSearchBandForAlbum.length; Id++)
+                    {
+                        strToShowInScreenForBanda += Integer.toString(Id + 1) + " - " + listOfTheBands.get(arrayOfFoundsInSearchBandForAlbum[Id]).getStrNameOfTheBand() + "\n";
+                    }
+                    strToShowInScreenForBanda += "\n";
+                    int OptionChosedInBands = Integer.parseInt(JOptionPane.showInputDialog(null, strToShowInScreenForBanda, "Menu De Pesquisa", JOptionPane.QUESTION_MESSAGE)) - 1;
+                    IdOfBandForAlbum = arrayOfFoundsInSearchBandForAlbum[OptionChosedInBands];
 
-                    JOptionPane.showMessageDialog(null, strToShowInScreen);
+                    String[] arrayCodedListAlbum = codingTheList(listOfTheBands.get(IdOfBandForAlbum).getListAlbunsOfTheBand());
+                    int[] arrayOfFoundsInSearchAlbum = searchIdsWithString(JOptionPane.showInputDialog(null, strSearchMenuAlbum, "Menu De Pesquisa", JOptionPane.QUESTION_MESSAGE), arrayCodedListAlbum);
+
+                    if(arrayOfFoundsInSearchAlbum.length > 0)
+                    {
+                        String strToShowInScreen = "ÁLBUNS ENCONTRADAS:\n\n";
+                        for(int Id : arrayOfFoundsInSearchAlbum)
+                        {
+                            strToShowInScreen += (listOfTheBands.get(IdOfBandForAlbum).getListAlbunsOfTheBand().get(Id).getStrNameOfTheAlbum()) + "\n";
+                        }
+                        strToShowInScreen += "\n";
+
+                        JOptionPane.showMessageDialog(null, strToShowInScreen);
+                    }
+                    else
+                    {
+                        String strToShowInScreen = "NENHUMA BANDA ENCONTRADA!!!\n";
+
+                        JOptionPane.showMessageDialog(null, strToShowInScreen);
+                    }
                 }
+
+
+
                 break;
 
             case 3:
