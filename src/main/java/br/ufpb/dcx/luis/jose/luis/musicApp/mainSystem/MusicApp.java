@@ -141,9 +141,10 @@ public class MusicApp
 
                     JOptionPane.showMessageDialog(null, strToShowInScreen);
                 }
+                int idBandFound = 0;
 
-                String[] arrayCodedListAlbum = codingTheList(listOfTheBands.get(IdBandFound));
-                int[] arrayOfFoundsInSearchAlbum = searchIdsWithString(JOptionPane.showInputDialog(null, strSearchMenuAlbum + listOfTheBands.get(IdBandFound) + "\n", "Menu De Pesquisa", JOptionPane.QUESTION_MESSAGE), arrayCodedListAlbum);
+                String[] arrayCodedListAlbum = codingTheList(listOfTheBands.get(idBandFound).getListAlbunsOfTheBand());
+                int[] arrayOfFoundsInSearchAlbum = searchIdsWithString(JOptionPane.showInputDialog(null, strSearchMenuAlbum + listOfTheBands.get(idBandFound) + "\n", "Menu De Pesquisa", JOptionPane.QUESTION_MESSAGE), arrayCodedListAlbum);
 
                 if(arrayOfFoundsInSearchAlbum.length > 0)
                 {
