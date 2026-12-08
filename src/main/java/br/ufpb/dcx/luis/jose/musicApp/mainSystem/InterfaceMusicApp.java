@@ -1,12 +1,11 @@
 package br.ufpb.dcx.luis.jose.musicApp.mainSystem;
 
-import br.ufpb.dcx.luis.jose.musicApp.objects.*;
-
-import java.util.List;
+import br.ufpb.dcx.luis.jose.musicApp.exceptionObjects.InvalidInputException;
 
 public interface InterfaceMusicApp
 {
-    //GENERAL
-    public int[] searchIdsWithString(String strNameToSearch, String[] listToSearchFrom);
-    public void removeWtihIds(int[] ArrayOfIdsToRemove, List<?> listToRemoveWithIds);
+    void registerOption() throws InvalidInputException;
+    void searchOption() throws InvalidInputException;
+    void removeOption() throws InvalidInputException;
+    int[] searchIdsWithString(String strNameToSearch, String[] listToSearchFrom);
 }

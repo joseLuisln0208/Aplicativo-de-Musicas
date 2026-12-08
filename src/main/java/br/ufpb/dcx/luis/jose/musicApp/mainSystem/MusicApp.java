@@ -8,7 +8,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MusicApp
+public class MusicApp implements InterfaceMusicApp
 {
     //adicionando isso so pra poder commitar de novo
     static String strMainMenu = "=== APP DE MÚSICAS ===\n\n"
@@ -63,6 +63,8 @@ public class MusicApp
 
     public static void main(String[] args)
     {
+        MusicApp app = new MusicApp();
+
         listOfTheBands = new ArrayList<>();
         try
         {
@@ -83,15 +85,15 @@ public class MusicApp
                 switch (numOptionChosed)
                 {
                     case 1:
-                        registerOption();
+                        app.registerOption();
                         break;
 
                     case 2:
-                        searchOption();
+                        app.searchOption();
                         break;
 
                     case 3:
-                        removeOption();
+                        app.removeOption();
                         break;
 
                     case 4:
@@ -124,7 +126,8 @@ public class MusicApp
         }
     }
 
-    public static void registerOption() throws InvalidInputException
+    @Override
+    public void registerOption() throws InvalidInputException
     {
         int numOptionChosed = readIntOption(strRegisterMenu, "Menu De Cadastro", 1, 4);
 
@@ -165,7 +168,8 @@ public class MusicApp
         }
     }
 
-    public static void searchOption() throws InvalidInputException
+    @Override
+    public void searchOption() throws InvalidInputException
     {
         int numOptionChosed = readIntOption(strSearchMenu, "Menu De Pesquisa", 1, 4);
 
@@ -201,7 +205,8 @@ public class MusicApp
         }
     }
 
-    public static void removeOption() throws InvalidInputException
+    @Override
+    public void removeOption() throws InvalidInputException
     {
         int numOptionChosed = readIntOption(strRemoveMenu, "Menu De Remoção", 1, 4);
 
@@ -346,25 +351,25 @@ public class MusicApp
         return arrayIds;
     }
 
-    public static int[] searchInList(List<?> listItems, String strSearchPrompt, String strTitle) throws InvalidInputException
+    public int[] searchInList(List<?> listItems, String strSearchPrompt, String strTitle) throws InvalidInputException
     {
         String[] arrayCodedList = codingTheList(listItems);
         String strSearchInput = readTextInput(strSearchPrompt, strTitle);
         return searchIdsWithString(strSearchInput, arrayCodedList);
     }
 
-    public static int searchAndSelectBand(String strTitle, String strChooseQuestion) throws InvalidInputException
+    public int searchAndSelectBand(String strTitle, String strChooseQuestion) throws InvalidInputException
     {
         return searchAndSelectItem(listOfTheBands, strSearchMenuBanda, strTitle, strChooseQuestion, "NENHUMA BANDA ENCONTRADA!!!");
     }
 
-    public static int searchAndSelectAlbum(int idBand, String strTitle, String strChooseQuestion) throws InvalidInputException
+    public int searchAndSelectAlbum(int idBand, String strTitle, String strChooseQuestion) throws InvalidInputException
     {
         List<Album> listAlbums = listOfTheBands.get(idBand).getListAlbunsOfTheBand();
         return searchAndSelectItem(listAlbums, strSearchMenuAlbum, strTitle, strChooseQuestion, "NENHUM ÁLBUM ENCONTRADO!!!");
     }
 
-    public static int searchAndSelectItem(List<?> listItems, String strSearchPrompt, String strTitle, String strChooseQuestion, String strNotFoundMessage) throws InvalidInputException
+    public int searchAndSelectItem(List<?> listItems, String strSearchPrompt, String strTitle, String strChooseQuestion, String strNotFoundMessage) throws InvalidInputException
     {
         int[] arrayOfFounds = searchInList(listItems, strSearchPrompt, strTitle);
 
@@ -488,7 +493,8 @@ public class MusicApp
         }
     }
 
-    public static int[] searchIdsWithString(String strNameToSearch, String[] listToSearchFrom)
+    @Override
+    public int[] searchIdsWithString(String strNameToSearch, String[] listToSearchFrom)
     {
         List<Integer> listNumIdsFound = new ArrayList<>();
         String[] arrayStrSeparetedStringsToSearch = strNameToSearch.trim().split("\\s+");
