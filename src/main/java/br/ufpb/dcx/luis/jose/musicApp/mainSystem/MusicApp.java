@@ -10,6 +10,7 @@ import java.util.List;
 
 public class MusicApp
 {
+    //adicionando isso so pra poder commitar de novo
     static String strMainMenu = "=== APP DE MÚSICAS ===\n\n"
             + "1 - Cadastrar\n"
             + "2 - Pesquisar\n"
@@ -263,8 +264,6 @@ public class MusicApp
         }
     }
 
-    // ==================== MÉTODOS AUXILIARES ====================
-
     public static void showMessage(String strMessage)
     {
         JOptionPane.showMessageDialog(null, strMessage);
@@ -412,7 +411,6 @@ public class MusicApp
         showMessage(strToShow);
     }
 
-    // ==================== PESQUISA E ARQUIVOS ====================
 
     public static String[] codingTheList(List<?> listToCode)
     {
