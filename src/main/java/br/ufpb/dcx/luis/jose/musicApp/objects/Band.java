@@ -1,4 +1,4 @@
-package br.ufpb.dcx.luis.jose.luis.musicApp.objects;
+package br.ufpb.dcx.luis.jose.musicApp.objects;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +39,11 @@ public class Band
     {
         this.listAlbunsOfTheBand.add(album);
 
+    }
+
+    public void removeAlbum(int index)
+    {
+        this.listAlbunsOfTheBand.remove(index);
     }
 
     public String toString()

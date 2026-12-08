@@ -1,6 +1,6 @@
-package br.ufpb.dcx.luis.jose.luis.musicApp.mainSystem;
+package br.ufpb.dcx.luis.jose.musicApp.mainSystem;
 
-import br.ufpb.dcx.luis.jose.luis.musicApp.objects.*;
+import br.ufpb.dcx.luis.jose.musicApp.objects.*;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package br.ufpb.dcx.luis.jose.luis.musicApp.objects;
+package br.ufpb.dcx.luis.jose.musicApp.objects;
 
 public class Music
 {
